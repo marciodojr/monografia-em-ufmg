@@ -6,122 +6,107 @@
 % ----------------------------------------------------------
 % ELEMENTOS PRÉ-TEXTUAIS
 % ----------------------------------------------------------
-% \pretextual
 
 % ---
-% Capa
+% Capa -- modelo institucional UFMG
+% Área útil exata do modelo: 16 cm x 24,7 cm
+% (A4 21 x 29,7 cm, com 3 cm superior/esquerda e 2 cm inferior/direita).
 % ---
-\imprimircapa
+\begin{capa}
+  \thispagestyle{empty}
+  \setlength{\parindent}{0pt}
+
+  % O ambiente ocupa exatamente a área delimitada pelas margens do modelo.
+  \begin{minipage}[t][24.7cm][t]{16cm}
+    \centering
+
+    % Cabeçalho institucional: inicia exatamente na margem superior de 3 cm.
+    {\ABNTEXchapterfont\bfseries\normalsize
+      UNIVERSIDADE FEDERAL DE MINAS GERAIS\\
+      INSTITUTO DE CIÊNCIAS EXATAS -- ICEx\\
+      PROGRAMA DE ESPECIALIZAÇÃO EM MATEMÁTICA\par}
+
+    % Posição vertical aproximada do autor no modelo.
+    \vspace{4.15cm}
+    {\ABNTEXchapterfont\normalsize\imprimirautor\par}
+
+    % Posição vertical do título.
+    \vspace{2.45cm}
+    {\ABNTEXchapterfont\bfseries\normalsize
+      \MakeUppercase{\imprimirtitulo}\par}
+
+    \vfill
+
+    % Local e ano assentados na margem inferior de 2 cm.
+    {\ABNTEXchapterfont\normalsize
+      \imprimirlocal\\
+      \imprimirdata\par}
+  \end{minipage}
+\end{capa}
 % ---
 
 % ---
-% Folha de rosto
-% (o * indica que haverá a ficha bibliográfica)
+% Folha de rosto -- modelo institucional UFMG
+% Mesmas margens externas da capa: 3 cm superior/esquerda e 2 cm inferior/direita.
+% O bloco da natureza do trabalho começa 8 cm após a margem esquerda.
 % ---
-\imprimirfolhaderosto*
+\begin{folhaderosto}
+  \thispagestyle{empty}
+  \setlength{\parindent}{0pt}
+
+  \begin{minipage}[t][24.7cm][t]{16cm}
+    \centering
+
+    % Autor no topo da área útil.
+    {\ABNTEXchapterfont\normalsize\imprimirautor\par}
+
+    % Título na posição indicada pelo modelo.
+    \vspace{5.05cm}
+    {\ABNTEXchapterfont\bfseries\normalsize
+      \MakeUppercase{\imprimirtitulo}\par}
+
+    \vspace{1.35cm}
+
+    % Recuo horizontal EXATO de 8 cm medido a partir da margem esquerda de 3 cm.
+    \makebox[\linewidth][l]{%
+      \hspace*{8cm}%
+      \begin{minipage}[t]{8cm}
+        \raggedright
+        \ABNTEXfontereduzida
+        \setlength{\parindent}{0pt}
+        \imprimirpreambulo
+
+        \vspace{0.75cm}
+        Orientador: \imprimirorientador
+      \end{minipage}%
+    }
+
+    \vfill
+
+    % Local e ano assentados na margem inferior de 2 cm.
+    {\ABNTEXchapterfont\normalsize
+      \imprimirlocal\\
+      \imprimirdata\par}
+  \end{minipage}
+\end{folhaderosto}
 % ---
 
 % ---
 % Inserir a ficha bibliografica
 % ---
-
-% Isto é um exemplo de Ficha Catalográfica, ou ``Dados internacionais de
-% catalogação-na-publicação''. Você pode utilizar este modelo como referência. 
-% Porém, provavelmente a biblioteca da sua universidade lhe fornecerá um PDF
-% com a ficha catalográfica definitiva após a defesa do trabalho. Quando estiver
-% com o documento, salve-o como PDF no diretório do seu projeto e substitua todo
-% o conteúdo de implementação deste arquivo pelo comando abaixo:
-%
-% \begin{fichacatalografica}
-%     \includepdf{fig_ficha_catalografica.pdf}
-% \end{fichacatalografica}
-
-% TODO
-% \begin{fichacatalografica}
-% 	\sffamily
-% 	\vspace*{\fill}					% Posição vertical
-% 	\begin{center}					% Minipage Centralizado
-% 	\fbox{\begin{minipage}[c][8cm]{13.5cm}		% Largura
-% 	\small
-% 	\imprimirautor
-% 	%Sobrenome, Nome do autor
-	
-% 	\hspace{0.5cm} \imprimirtitulo  / \imprimirautor. --
-% 	\imprimirlocal, \imprimirdata-
-	
-% 	\hspace{0.5cm} \thelastpage p. : il. (algumas color.) ; 30 cm.\\
-	
-% 	\hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
-	
-% 	\hspace{0.5cm}
-% 	\parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
-% 	\imprimirdata.}\\
-	
-% 	\hspace{0.5cm}
-% 		1. Palavra-chave1.
-% 		2. Palavra-chave2.
-% 		2. Palavra-chave3.
-% 		I. Orientador.
-% 		II. Universidade xxx.
-% 		III. Faculdade de xxx.
-% 		IV. Título 			
-% 	\end{minipage}}
-% 	\end{center}
-% \end{fichacatalografica}
-% ---
+\begin{fichacatalografica}
+    \includepdf{fichacatalografica.pdf}
+\end{fichacatalografica}
 
 
 % ---
 % Inserir folha de aprovação
 % ---
-
-% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
-% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
-% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
-% imagem da página assinada pela banca com o comando abaixo:
-%
-% \begin{folhadeaprovacao}
-% \includepdf{folhadeaprovacao_final.pdf}
-% \end{folhadeaprovacao}
+\begin{folhadeaprovacao}
+\includepdf{folhaaprovacao.pdf}
+\end{folhadeaprovacao}
 %
 
-% TODO
-% \begin{folhadeaprovacao}
-
-%   \begin{center}
-%     {\ABNTEXchapterfont\large\imprimirautor}
-
-%     \vspace*{\fill}\vspace*{\fill}
-%     \begin{center}
-%       \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
-%     \end{center}
-%     \vspace*{\fill}
-    
-%     \hspace{.45\textwidth}
-%     \begin{minipage}{.5\textwidth}
-%         \imprimirpreambulo
-%     \end{minipage}%
-%     \vspace*{\fill}
-%    \end{center}
-        
-%    Trabalho aprovado. \imprimirlocal, 24 de novembro de 2012:
-
-%    \assinatura{\textbf{\imprimirorientador} \\ Orientador} 
-%    \assinatura{\textbf{Professor} \\ Convidado 1}
-%    \assinatura{\textbf{Professor} \\ Convidado 2}
-%    %\assinatura{\textbf{Professor} \\ Convidado 3}
-%    %\assinatura{\textbf{Professor} \\ Convidado 4}
-      
-%    \begin{center}
-%     \vspace*{0.5cm}
-%     {\large\imprimirlocal}
-%     \par
-%     {\large\imprimirdata}
-%     \vspace*{1cm}
-%   \end{center}
-  
-% \end{folhadeaprovacao}
-% ---
 
 % ---
 % Dedicatória
@@ -200,35 +185,36 @@ seja pela distância, seja por me ouvir falar sobre matemática sempre que retor
 % TODO
 \setlength{\absparsep}{18pt} % ajusta o espaçamento dos parágrafos do resumo
 \begin{resumo}
-
 Este trabalho apresenta um estudo introdutório da computação quântica a partir dos conceitos matemáticos de álgebra linear até a implementação prática de algoritmos quânticos por meio de circuitos utilizando a biblioteca de circuitos quânticos da IBM denominada Qiskit. Inicialmente, são introduzidos conceitos essenciais de álgebra linear, tais como espaços de Hilbert, operadores lineares e produto tensorial, estabelecendo a base matemática mínima necessária para a descrição de sistemas quânticos. Em seguida, são discutidos os postulados da mecânica quântica, com destaque para a evolução unitária, o processo de medição e a descrição de sistemas compostos, fundamentais para a compreensão do comportamento quântico e de fenômenos como superposição e emaranhamento.
 
 Na sequência, o trabalho aborda o modelo de computação baseado em circuitos quânticos, fazendo um paralelo com circuitos clássicos e enfatizando as restrições impostas pela reversibilidade e pela impossibilidade de clonagem de estados quânticos. São apresentados exemplos centrais da computação quântica, como a geração de estados de Bell e o protocolo de teleporte quântico, além de uma introdução prática ao framework Qiskit, utilizado para construção, simulação e execução de circuitos quânticos.
 
 Por fim, são estudados e implementados dois algoritmos quânticos: o algoritmo de Grover, para busca não estruturada, e o Algoritmo Quântico de Otimização Aproximada (QAOA), aplicado ao problema do corte máximo em grafos. Para ambos, são discutidos os princípios teóricos e a correspondência entre a formulação matemática e sua implementação computacional. No caso do QAOA, é apresentada ainda uma justificativa (informal) baseada na aproximação da evolução adiabática e na fórmula de Lie--Trotter. O trabalho busca, aproximar os fundamentos matemáticos com a noção de circuitos clássica e a prática de implementação dos algoritmos quânticos utilizando o Qiskit.
 
+\noindent
  \textbf{Palavras-chave}: computação quântica; circuitos quânticos; algoritmo de Grover; QAOA; Qiskit.
 \end{resumo}
 
-% resumo em inglês
-% TODO:
-% \begin{resumo}[Abstract]
-%  \begin{otherlanguage*}{english}
-%    This is the english abstract.
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+This work presents an introductory study of quantum computing, ranging from the mathematical concepts of linear algebra to the practical implementation of quantum algorithms through quantum circuits using IBM's quantum circuit library, Qiskit. Initially, essential concepts of linear algebra are introduced, such as Hilbert spaces, linear operators, and tensor products, establishing the minimum mathematical foundation required for the description of quantum systems. Next, the postulates of quantum mechanics are discussed, with emphasis on unitary evolution, the measurement process, and the description of composite systems, which are fundamental to understanding quantum behavior and phenomena such as superposition and entanglement.
 
-%    \vspace{\onelineskip}
- 
-%    \noindent 
-%    \textbf{Keywords}: latex. abntex. text editoration.
-%  \end{otherlanguage*}
-% \end{resumo}
+The circuit-based model of quantum computation is then addressed by drawing parallels with classical circuits and emphasizing the constraints imposed by reversibility and the no-cloning principle for quantum states. Fundamental examples of quantum computing are presented, including the generation of Bell states and the quantum teleportation protocol, together with a practical introduction to the Qiskit framework, which is used to construct, simulate, and execute quantum circuits.
+
+Finally, two quantum algorithms are studied and implemented: Grover's algorithm for unstructured search and the Quantum Approximate Optimization Algorithm (QAOA), applied to the maximum cut problem on graphs. For both algorithms, the theoretical principles and the correspondence between their mathematical formulation and computational implementation are discussed. In the case of QAOA, an informal justification based on the approximation of adiabatic evolution and the Lie--Trotter formula is also presented. Overall, this work seeks to bridge the mathematical foundations of quantum computing with concepts from classical circuit models and the practical implementation of quantum algorithms using Qiskit.
+
+\noindent 
+\textbf{Keywords}: quantum computing; quantum circuits; Grover's algorithm; QAOA; Qiskit.
+\end{otherlanguage*}
+\end{resumo}
+
 
 % ---
 % inserir lista de ilustrações
 % ---
 \pdfbookmark[0]{\listfigurename}{lof}
 \listoffigures*
-\cleardoublepage
+
 % ---
 
 % ---
@@ -236,7 +222,7 @@ Por fim, são estudados e implementados dois algoritmos quânticos: o algoritmo 
 % ---
 % \pdfbookmark[0]{\listofquadrosname}{loq}
 % \listofquadros*
-% \cleardoublepage
+% \clearpage
 % ---
 
 % ---
@@ -244,7 +230,7 @@ Por fim, são estudados e implementados dois algoritmos quânticos: o algoritmo 
 % ---
 % \pdfbookmark[0]{\listtablename}{lot}
 % \listoftables*
-% \cleardoublepage
+% \clearpage
 % ---
 
 % ---
@@ -283,8 +269,8 @@ Por fim, são estudados e implementados dois algoritmos quânticos: o algoritmo 
   \item[$I$] Operador identidade
   \item[$U$] Operador unitário
   
-  \item[$A^T$] Matriz transposta da matriz $A$
-  \item[$A^\dagger$] Matriz conjugada da matriz $A^T$
+  \item[$A^T$] Transposta da matriz $A$
+  \item[$A^\dagger$] Conjugada da matriz $A^T$
 
   \item[$H$] Porta de Hadamard
   \item[$X$] Matriz de Pauli $X$
@@ -313,5 +299,5 @@ Por fim, são estudados e implementados dois algoritmos quânticos: o algoritmo 
 % ---
 \pdfbookmark[0]{\contentsname}{toc}
 \tableofcontents*
-\cleardoublepage
+
 % ---

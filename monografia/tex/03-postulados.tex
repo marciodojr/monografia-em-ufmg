@@ -82,7 +82,7 @@ Observe que ao definir as coordenadas de $\vec r$ dobramos o ângulo $\theta$, o
 
 \FloatBarrier
 
-A esfera de Bloch pode ser estudada em maior profundidade utilizando operadores de densidade \cite[Seção~2.4.2, Exercício~2.72]{nielsen2010quantum}.
+A esfera de Bloch pode ser estudada em maior profundidade utilizando operadores de densidade \cite[seção~2.4.2, Exercício~2.72]{nielsen2010quantum}.
 
 \section{Postulado 2 - Evolução}\label{sec:post2}
 
@@ -240,7 +240,7 @@ O desvio padrão $\Delta(M)$ para o operador $M$ é dado por
 Uma limitação importante das medições projetivas aparece quando se deseja distinguir estados que não são ortogonais, conforme exemplo \ref{ex:nproj}.
 
 \begin{example}\label{ex:nproj}
-Considere os estados os estados
+Considere os estados
 $$
     \ket{\psi_1}=\ket{0}
     \qquad\text{e}\qquad
@@ -258,15 +258,12 @@ $$
     \frac{1}{\sqrt{2}}
     \neq 0.
 $$
-Suponha que não saibamos qual dos dois estados foi preparado e
-realizemos uma medição projetiva na base computacional. Os operadores
-de medida são
+Suponha que não saibamos qual deles foi preparado e realizemos uma medição projetiva na base computacional. Os operadores de medida são
 $$
     P_0=\ket{0}\bra{0},
     \qquad
     P_1=\ket{1}\bra{1}.
 $$
-
 Se o estado preparado for $\ket{\psi_1}=\ket{0}$, então
 $$
     p(0|\psi_1)
@@ -281,7 +278,6 @@ $$
     \bra{\psi_1}P_1\ket{\psi_1}
     =0.
 $$
-
 Por outro lado, se o estado preparado for $\ket{\psi_2}=(\ket{0}+\ket{1})/\sqrt{2}$, então
 $$
     p(0|\psi_2)
@@ -298,11 +294,7 @@ $$
     =
     \frac{1}{2}.
 $$
-Portanto, se o resultado da medição for $1$, podemos concluir com
-certeza que o estado preparado era $\ket{\psi_2}$, pois
-$\ket{\psi_1}$ jamais produz esse resultado. Entretanto, se o
-resultado for $0$, não é possível determinar qual dos dois estados
-foi preparado, uma vez que esse resultado pode ocorrer para ambos. Uma alternativa mais robusta é o uso de operadores POVM (\textit{Positive Operator-Valued Measure}) \cite[p.~92]{nielsen2010quantum}.
+Portanto, se o resultado da medição for $1$, podemos concluir com certeza que o estado preparado era $\ket{\psi_2}$, pois $\ket{\psi_1}$ jamais produz esse resultado. Entretanto, se o resultado for $0$, não é possível determinar qual dos dois estados foi preparado, uma vez que esse resultado pode ocorrer para ambos. Como alternativa ao uso de projeções poderiamos utilizar os operadores POVM (\textit{Positive Operator-Valued Measure}) capazes de distinguir os estados deste exemplo \cite[p.~92]{nielsen2010quantum}.
 \end{example}
 
 \section{Postulado 4 - Sistemas Compostos}

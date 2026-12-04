@@ -22,7 +22,7 @@ U_f \ket{x} = (-1)^{f(x)}\ket{x}.
 \end{equation}
 O operador $U_f$ é um operador do espaço de Hilbert gerado pela base ortonormal $\ket{x}$ onde $x \in \{0,1\}^n$. Note que, $U_f$  aplica uma fase $-1$ exatamente no estado marcado.
 
-A implementação do operador $U_f$ depende da forma como a função booleana $f$ é calculada. Em particular, assume-se que existe um circuito quântico que calcula $f(x)$ com custo polinomial no número $n$ de bits da entrada. A partir desse circuito, pode-se construir $U$ dado pela equação \eqref{eq:oracle}. Uma técnica utilizada para calcular $U_f\ket{x}$ é chamada de \textit{phase kickback}, calcula-se $f(x)$ em um qubit auxiliar preparado em um autoestado apropriado da porta $X$ e, em seguida, desfaz-se a computação auxiliar, permanecendo apenas a fase $(-1)^{f(x)}$ associada ao estado $\ket{x}$. Assim, se $f$ admite uma implementação por um circuito de tamanho polinomial em $n$, então o operador $U_f$ também pode ser implementado com custo polinomial em $n$. É importante observar que o algoritmo de Grover mede sua complexidade principalmente pelo número de consultas ao oráculo; o custo interno de cada consulta depende da aplicação considerada \cite[Seção~6.1.2]{nielsen2010quantum}. O exemplo \ref{ex:opkb} mostra a implementação de $U_f$ para $f(x_1,x_2)=x_1\wedge x_2$ utilizando o \text{phase kickback}.
+A implementação do operador $U_f$ depende da forma como a função booleana $f$ é calculada. Em particular, assume-se que existe um circuito quântico que calcula $f(x)$ com custo polinomial no número $n$ de bits da entrada. A partir desse circuito, pode-se construir $U$ dado pela equação \eqref{eq:oracle}. Uma técnica utilizada para calcular $U_f\ket{x}$ é chamada de \textit{phase kickback}, calcula-se $f(x)$ em um qubit auxiliar preparado em um autoestado apropriado da porta $X$ e, em seguida, desfaz-se a computação auxiliar, permanecendo apenas a fase $(-1)^{f(x)}$ associada ao estado $\ket{x}$. Assim, se $f$ admite uma implementação por um circuito de tamanho polinomial em $n$, então o operador $U_f$ também pode ser implementado com custo polinomial em $n$. É importante observar que o algoritmo de Grover mede sua complexidade principalmente pelo número de consultas ao oráculo; o custo interno de cada consulta depende da aplicação considerada \cite[seção~6.1.2]{nielsen2010quantum}. O exemplo \ref{ex:opkb} mostra a implementação de $U_f$ para $f(x_1,x_2)=x_1\wedge x_2$ utilizando o \text{phase kickback}.
 
 \begin{example}[Implementação de um oráculo por \textit{phase kickback}]\label{ex:opkb}
 Considere a função booleana $\mathrm{AND}$ dada por
@@ -32,9 +32,8 @@ Considere a função booleana $\mathrm{AND}$ dada por
     f(x_0,x_1)=x_0 \wedge x_1,
 \end{equation}
 isto é, $f(x_0,x_1)=1$ se, e somente se, $x_0=x_1=1$. Para implementar o operador
-Para implementar o operador
 $$
-    U_f\ket{x}=(-1)^{f(x)}\ket{x},
+    U_f\ket{z}=(-1)^{f(z)}\ket{z},
 $$
 introduzimos um qubit auxiliar preparado no estado
 $$
@@ -88,17 +87,15 @@ $$
         &= -\ket{11}\ket{-}.
 \end{aligned}
 $$
-Como $f(x)=0$ para $x\in\{00,01,10\}$ e $f(11)=1$, podemos escrever
+Como $f(z)=0$ para $x\in\{00,01,10\}$ e $f(11)=1$, podemos escrever
 o resultado de forma compacta como
 $$
-    \mathrm{CCX}\ket{x}\ket{-}
-    =
-    (-1)^{f(x)}\ket{x}\ket{-}.
+    \mathrm{CCX}\ket{z}\ket{-}=(-1)^{f(z)}\ket{z}\ket{-}.
 $$
 Portanto, desconsiderando o qubit auxiliar, a porta Toffoli implementa,
 por \textit{phase kickback}, o operador
 $$
-    U_f\ket{x}=(-1)^{f(x)}\ket{x},
+    U_f\ket{z}=(-1)^{f(z)}\ket{z},
 $$
 invertendo a fase apenas do estado $\ket{11}$.
 \end{example}

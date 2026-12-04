@@ -1,7 +1,7 @@
 \documentclass[
 	% -- opções da classe memoir --
 	12pt,				% tamanho da fonte
-	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	openany,			% capítulos começam em qualquer numeração de página.
 	twoside,			% para impressão em recto e verso. Oposto a oneside
 	a4paper,			% tamanho do papel.
 	% -- opções do pacote babel --
@@ -58,6 +58,7 @@
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{placeins}
+\usepackage{pdfpages}
 
 
 \usetikzlibrary{positioning}
@@ -105,11 +106,22 @@
 \everymath{\displaystyle}
 
 % ---
+% Margens do modelo institucional UFMG
+% A4: 3 cm nas margens superior e esquerda; 2 cm nas margens inferior e direita.
+% Com memoir/abnTeX2, estas definições devem ser feitas antes de \begin{document}.
+% ---
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\setheadfoot{1.2cm}{1.0cm}
+\setheaderspaces{*}{0.5cm}{*}
+\checkandfixthelayout
+
+% ---
 % Informações de dados para CAPA e FOLHA DE ROSTO
 % ---
 \titulo{Um Estudo sobre Computação Quântica}
 \autor{Márcio Dias de Oliveira Junior}
-\local{Belo Horizonte - MG}
+\local{Belo Horizonte}
 \data{2026}
 \orientador{Prof. Dr. Csaba Schneider}
 % \coorientador{Equipe \abnTeX}
@@ -120,7 +132,8 @@
   \par
   Programa de Especialização em Matemática}
 \tipotrabalho{Monografia}
-\preambulo{Monografia apresentada à coordenação de Especialização em Matemática da Universidade Federal de Minas Gerais como parte dos requisitos para a obtenção do Grau de Especialista em Matemática}
+\preambulo{Monografia apresentada à Coordenação do Curso de Especialização em Matemática da Universidade Federal de Minas Gerais
+como parte dos requisitos para a obtenção do grau de Especialista em Matemática. Versão final, após as correções sugeridas pela banca examinadora.}
 
 % ---
 % Configurações de aparência do PDF final
@@ -197,11 +210,62 @@
 
 \begin{document}
 
+\let\cleardoublepage\clearpage
+
 \selectlanguage{brazil}
 
+\pretextual
+\pagestyle{empty}
 \include{tex/frontmatter}
 
 \textual
+
+
+% % Numeração das páginas textuais no canto superior direito
+% \makeevenhead{abntheadings}{}{}{\ABNTEXfontereduzida\thepage}
+% \makeoddhead{abntheadings}{}{}{\ABNTEXfontereduzida\thepage}
+% \makeheadrule{abntheadings}{\textwidth}{0pt}
+
+% % Primeira página dos capítulos
+% \makeevenhead{abntchapfirst}{}{}{\ABNTEXfontereduzida\thepage}
+% \makeoddhead{abntchapfirst}{}{}{\ABNTEXfontereduzida\thepage}
+% \aliaspagestyle{chapter}{abntchapfirst}
+
+
+% ----------------------------------------------------------
+% Páginas normais
+% ----------------------------------------------------------
+
+\makeevenhead{abntheadings}
+  {\ABNTEXfontereduzida\leftmark}
+  {}
+  {\ABNTEXfontereduzida\thepage}
+
+\makeoddhead{abntheadings}
+  {\ABNTEXfontereduzida\leftmark}
+  {}
+  {\ABNTEXfontereduzida\thepage}
+
+\makeheadrule{abntheadings}{\textwidth}{\normalrulethickness}
+
+% ----------------------------------------------------------
+% Primeira página de cada capítulo
+% ----------------------------------------------------------
+
+\makeevenhead{abntchapfirst}
+  {\ABNTEXfontereduzida\leftmark}
+  {}
+  {\ABNTEXfontereduzida\thepage}
+
+\makeoddhead{abntchapfirst}
+  {\ABNTEXfontereduzida\leftmark}
+  {}
+  {\ABNTEXfontereduzida\thepage}
+
+\makeheadrule{abntchapfirst}{\textwidth}{\normalrulethickness}
+
+\aliaspagestyle{chapter}{abntchapfirst}
+
 
 \include{tex/01-introducao}
 \include{tex/02-conceitos}

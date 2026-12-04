@@ -270,7 +270,7 @@ Nesta seção apresentamos a definição de funções de operadores em dimensão
 
 \subsection{Decomposição espectral}
 
-Quando $A$ é um operador normal (em particular, hermitiano), podemos utilizar sua decomposição espectral para definir funções de operadores.
+Quando $A$ é um operador normal (em particular, hermitiano), podemos utilizar sua decomposição espectral para definir funções de operadores \cite[seção 2.1.8, p.~75]{nielsen2010quantum}.
 
 \begin{theorem}[Teorema espectral]
 Seja $A:\mathcal{H}\to \mathcal{H}$ um operador hermitiano em um espaço de Hilbert finito. Então existe uma base ortonormal $\{\ket{\psi_j}_{j=1}^n\}$ de autovetores de $A$ tal que
@@ -286,26 +286,24 @@ Para qualquer função $f : \mathbb{R} \to \mathbb{C}$ define-se
 Observe que a função atua apenas sobre os autovalores, preservando os autovetores.
 
 \begin{example}[Exponencial de operador]\label{ex:opex}
-	A função mais importante em mecânica quântica é a exponencial. Se $H$ é um operador hermitiano, define-se
-	\begin{equation}
-		e^{-iHt} = \sum_{k=0}^{\infty} \frac{(-it)^k}{k!} H^k.
-	\end{equation}
-
-	Pela decomposição espectral de $H = \sum_j \lambda_j \ket{v_j}\bra{v_j}$, obtemos
-	\begin{equation}
-		e^{-iHt}
-		=
-		\sum_j e^{-i\lambda_j t} \ket{v_j}\bra{v_j}.
-	\end{equation}
-
-	Segue imediatamente que $e^{-iHt}$ é unitário, pois
-	\begin{equation}
-		e^{-iHt} \left(e^{-iHt}\right)^\dagger
-		=
-		\sum_j |e^{-i\lambda_j t}|^2 \ket{v_j}\bra{v_j}
-		=
-		I.
-	\end{equation}
+A função mais importante em mecânica quântica é a exponencial. Se $H$ é um operador hermitiano, define-se
+\begin{equation}
+	e^{-iHt} = \sum_{k=0}^{\infty} \frac{(-it)^k}{k!} H^k.
+\end{equation}
+Pela decomposição espectral de $H = \sum_j \lambda_j \ket{v_j}\bra{v_j}$, obtemos
+\begin{equation}
+	e^{-iHt}
+	=
+	\sum_j e^{-i\lambda_j t} \ket{v_j}\bra{v_j}.
+\end{equation}
+Segue imediatamente que $e^{-iHt}$ é unitário, pois
+\begin{equation}
+	e^{-iHt} \left(e^{-iHt}\right)^\dagger
+	=
+	\sum_j |e^{-i\lambda_j t}|^2 \ket{v_j}\bra{v_j}
+	=
+	I.
+\end{equation}
 \end{example}
 
 \section{Produto tensorial}
@@ -356,7 +354,7 @@ Dados $\ket{x} = \sum_{k=1}^n \ket{v_k}\otimes \ket{w_k}, \ket{y}=\sum_{l=1}^m\k
 \begin{equation}
 	\braket{x|y} = \sum_{k=1}^n\sum_{l=1}^{m}\braket{v_k|v_l'}\braket{w_k|w'_l}.
 \end{equation}
-Dado o espaço de Hilbert $\mathcal{H}$ podemos construir o espaço $\mathcal{H}^{\otimes^n} = \bigotimes_{i=1}^n\mathcal{H}$. Sendo $A: \mathcal{H}\to \mathcal{H}$ um operador, denotamos por $A^{\otimes^n}: \mathcal{H}^{\otimes^n}\to \mathcal{H}^{\otimes^n}$ o operador linear
+Dado o espaço de Hilbert $\mathcal{H}$ podemos construir o espaço $\mathcal{H}^{\otimes^n} = \bigotimes_{i=1}^n\mathcal{H}$. Sendo $A: \mathcal{H}\to \mathcal{H}$ um operador, denotamos por $A^{\otimes^n}: \mathcal{H}^{\otimes^n}\to \mathcal{H}^{\otimes^n}$ o operador definido em tensores decomponíveis como
 \begin{equation}
 	A^{\otimes^n}\ket{\psi} = A\ket{\psi_1}\otimes A\ket{\psi_2}\dotso \otimes A\ket{\psi_n}, \quad \text{para todo } \ket{\psi} = \bigotimes_{i=1}^n\ket{\psi_i} \in \mathcal{H}^{\otimes^n}.
 \end{equation}
